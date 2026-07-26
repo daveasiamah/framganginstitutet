@@ -80,17 +80,17 @@ const RichTextRenderer: React.FC<RichTextRendererProps> = ({ richText }) => {
       [BLOCKS.TABLE_CELL]: (node: Node, children: React.ReactNode) => (
         <td className="p-2 align-top border">{children}</td>
       ),
-      [BLOCKS.CODE]: (node: any) => {
-        const code = node?.content?.[0]?.value || ""
-        const lang = node?.data?.language || ""
-        return (
-          <pre className="my-4 bg-gray-900 text-gray-100 p-4 rounded overflow-x-auto text-sm">
-            <code className={lang ? `language-${lang}` : undefined}>
-              {code}
-            </code>
-          </pre>
-        )
-      },
+      // [BLOCKS.CODE]: (node: any) => {
+      //   const code = node?.content?.[0]?.value || ""
+      //   const lang = node?.data?.language || ""
+      //   return (
+      //     <pre className="my-4 bg-gray-900 text-gray-100 p-4 rounded overflow-x-auto text-sm">
+      //       <code className={lang ? `language-${lang}` : undefined}>
+      //         {code}
+      //       </code>
+      //     </pre>
+      //   )
+      // },
       [BLOCKS.HR]: () => <hr className="my-6 border-gray-200" />,
       [BLOCKS.EMBEDDED_ASSET]: (node: any) => {
         const target = node?.data?.target
