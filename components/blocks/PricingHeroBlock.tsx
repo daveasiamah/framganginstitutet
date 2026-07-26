@@ -3,8 +3,8 @@ import sv from "@/locales/sv"
 import { useRouter } from "next/router"
 import Image from "next/image"
 import ScrollReveal from "@/components/transition/ScrollReveal"
+import Script from "next/script"
 import React from "react"
-import ReactPlayer from "react-player"
 
 export default function PricingHeroBlock() {
   const router = useRouter()
@@ -65,13 +65,30 @@ export default function PricingHeroBlock() {
             </div>
             {/* Hero Video */}
             <div className="relative w-full h-[187px] md:h-[423px] pt-4">
-              <ReactPlayer
-                url="https://www.youtube.com/embed/1cfr66hYlhU?si=RSnbRnwkPHlEmatj"
-                width="100%"
-                height="100%"
-                style={{ borderRadius: 15, overflow: "hidden" }}
-                className="rounded-b-[15px] object-cover"
-                controls
+              <div
+                id="vidalytics_embed_oLqN1ccysOMQjI2r"
+                style={{
+                  width: "100%",
+                  position: "relative",
+                  paddingTop: "56.25%",
+                }}
+              ></div>
+              <Script
+                id="vidalytics-embed-script-pricing-hero"
+                strategy="afterInteractive"
+                dangerouslySetInnerHTML={{
+                  __html: `
+(function (v, i, d, a, l, y, t, c, s) {
+  y='_'+d.toLowerCase();c=d+'L';if(!v[d]){v[d]={};}if(!v[c]){v[c]={};}if(!v[y]){v[y]={};}var vl='Loader',vli=v[y][vl],vsl=v[c][vl + 'Script'],vlf=v[c][vl + 'Loaded'],ve='Embed';
+  if (!vsl){vsl=function(u,cb){
+    if(t){cb();return;}s=i.createElement("script");s.type="text/javascript";s.async=1;s.src=u;
+    if(s.readyState){s.onreadystatechange=function(){if(s.readyState==="loaded"||s.readyState=="complete"){s.onreadystatechange=null;vlf=1;cb();}};}else{s.onload=function(){vlf=1;cb();};}
+    i.getElementsByTagName("head")[0].appendChild(s);
+  };}
+  vsl(l+'loader.min.js',function(){if(!vli){var vlc=v[c][vl];vli=new vlc();}vli.loadScript(l+'player.min.js',function(){var vec=v[d][ve];t=new vec();t.run(a);});});
+})(window, document, 'Vidalytics', 'vidalytics_embed_oLqN1ccysOMQjI2r', 'https://fast.vidalytics.com/embeds/P54EXqAT/oLqN1ccysOMQjI2r/');
+                `,
+                }}
               />
             </div>
           </div>

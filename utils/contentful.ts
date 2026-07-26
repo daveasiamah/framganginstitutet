@@ -23,7 +23,50 @@ const client =
             "Missing Contentful credentials. Set CONTENTFUL_* for server or NEXT_PUBLIC_CONTENTFUL_* for browser usage.",
           )
         },
+        getEntry: async () => {
+          throw new Error(
+            "Missing Contentful credentials. Set CONTENTFUL_* for server or NEXT_PUBLIC_CONTENTFUL_* for browser usage.",
+          )
+        },
       } as any)
+
+export async function getContentfulEntryById(entryId: string, locale?: string) {
+  // Log basic environment/credential presence (do NOT log secrets)
+  try {
+    console.info(
+      `[contentful:getContentfulEntryById] entryId=${entryId} locale=${locale || "default"} space=${contentfulSpaceId ? "set" : "missing"} token=${contentfulAccessToken ? "set" : "missing"}`,
+    )
+
+    const entry = await client.getEntry(
+      entryId,
+      locale ? { locale } : undefined,
+    )
+
+    console.info(
+      "[contentful:getContentfulEntryById] fetched entry",
+      entry?.sys?.id || null,
+      "locale:",
+      entry?.sys?.locale || null,
+      "fields:",
+      entry?.fields ? Object.keys(entry.fields) : null,
+    )
+
+    return entry
+  } catch (error: any) {
+    // Try to print structured info if available
+    console.error(
+      `[contentful:getContentfulEntryById] error fetching entry ${entryId}:`,
+      error?.message || error,
+    )
+
+    // If Contentful returned a structured error, include sys info when present
+    if (error?.sys) {
+      console.error("Contentful error sys:", error.sys)
+    }
+
+    return null
+  }
+}
 
 function normalizeLocale(locale?: string | string[]): string {
   if (Array.isArray(locale)) {

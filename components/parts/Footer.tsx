@@ -158,7 +158,7 @@ export default function Footer({}: Props) {
                 </li>
                 <li>
                   <Link
-                    href="/terms-of-service"
+                    href="/allmanna-villkor-cookiepolicy"
                     className="font-inter font-medium text-[12px] sm:text-[14px] md:text-base"
                   >
                     Allmänna villkor
@@ -166,7 +166,7 @@ export default function Footer({}: Props) {
                 </li>
                 <li>
                   <Link
-                    href="/cookie-policy"
+                    href="/allmanna-villkor-cookiepolicy"
                     className="font-inter font-medium text-[12px] sm:text-[14px] md:text-base"
                   >
                     Cookiepolicy
