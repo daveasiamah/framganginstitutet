@@ -1,5 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from "next"
 import { validateRequest, newsletterSchema } from "../../utils/apiValidation"
+import {
+  getSenderApiKey,
+  getSenderApiUrl,
+  getSenderHeaders,
+} from "../../utils/senderApi"
 
 type ResponseData = {
   message: string
@@ -20,14 +25,14 @@ export default validateRequest(
       })
     }
 
-    const { email } = validatedData
+    const { email, firstName, lastName } = validatedData
 
     try {
-      const brevoApiKey = process.env.SEND_IN_BLUE_API_KEY
+      const senderApiKey = getSenderApiKey()
 
-      if (!brevoApiKey) {
+      if (!senderApiKey) {
         console.error(
-          "SEND_IN_BLUE_API_KEY is not set in environment variables",
+          "SENDER_API_KEY / SEND_IN_BLUE_API_KEY is not set in environment variables",
         )
         return res.status(500).json({
           message: "Server configuration error",
@@ -35,42 +40,45 @@ export default validateRequest(
         })
       }
 
-      // Create/Update contact in Brevo for Newsletter
-      const contactResponse = await fetch(
-        `${
-          process.env.SEND_IN_BLUE_BASE_URL || "https://api.brevo.com"
-        }/v3/contacts`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "api-key": brevoApiKey,
-          },
-          body: JSON.stringify({
-            email: email,
-            updateEnabled: true,
-            listIds: [17], // Newsletter list ID
-          }),
-        },
-      )
+      const groups = process.env.SENDER_NEWSLETTER_GROUP
+        ? [process.env.SENDER_NEWSLETTER_GROUP]
+        : process.env.SENDER_SUBSCRIBER_GROUP_ID
+          ? [process.env.SENDER_SUBSCRIBER_GROUP_ID]
+          : undefined
 
-      const contactData = await contactResponse.json()
+      const contactResponse = await fetch(getSenderApiUrl("/subscribers"), {
+        method: "POST",
+        headers: getSenderHeaders(),
+        body: JSON.stringify({
+          email,
+          firstname: firstName || undefined,
+          lastname: lastName || undefined,
+          groups,
+          trigger_automation: false,
+        }),
+      })
+
+      const contactData = await contactResponse.json().catch(() => null)
 
       if (!contactResponse.ok) {
-        // Handle case where contact already exists
         if (
-          contactResponse.status === 400 &&
-          contactData.code === "duplicate_parameter"
+          contactResponse.status === 409 ||
+          contactData?.message?.toLowerCase().includes("already") ||
+          contactData?.errors?.some((err: any) =>
+            String(err?.message || "")
+              .toLowerCase()
+              .includes("already"),
+          )
         ) {
           return res.status(200).json({
             message: "Du är redan registrerad för vårt nyhetsbrev!",
           })
         }
 
-        console.error("Brevo contact creation error:", contactData)
+        console.error("Sender subscriber creation error:", contactData)
         return res.status(500).json({
           message: "Failed to subscribe",
-          error: contactData.message || "Something went wrong",
+          error: contactData?.message || "Something went wrong",
         })
       }
 

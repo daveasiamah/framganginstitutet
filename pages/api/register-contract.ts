@@ -1,7 +1,10 @@
 import { NextApiRequest, NextApiResponse } from "next"
-import axios from "axios"
-import { v4 as uuidv4 } from "uuid"
 import { validateRequest, contractSchema } from "../../utils/apiValidation"
+import {
+  getSenderApiKey,
+  getSenderApiUrl,
+  getSenderHeaders,
+} from "../../utils/senderApi"
 
 export default validateRequest(
   contractSchema,
@@ -12,48 +15,55 @@ export default validateRequest(
 
     const { name, email } = validatedData
 
-    const brevoApiKey = process.env.SEND_IN_BLUE_API_KEY
+    const senderApiKey = getSenderApiKey()
 
-    if (!brevoApiKey) {
-      console.error("SEND_IN_BLUE_API_KEY is not defined")
+    if (!senderApiKey) {
+      console.error("SENDER_API_KEY / SEND_IN_BLUE_API_KEY is not defined")
       return res.status(500).json({ error: "Server configuration error" })
     }
 
-    const ext_id = uuidv4()
-
     try {
-      const attributes = {
-        FIRSTNAME: name,
-        EXT_ID: ext_id,
+      const response = await fetch(getSenderApiUrl("/subscribers"), {
+        method: "POST",
+        headers: getSenderHeaders(),
+        body: JSON.stringify({
+          email,
+          firstname: name,
+          trigger_automation: false,
+        }),
+      })
+
+      const responseData = await response.json().catch(() => null)
+
+      if (!response.ok) {
+        if (
+          response.status === 409 ||
+          responseData?.message?.toLowerCase().includes("already") ||
+          responseData?.errors?.some((err: any) =>
+            String(err?.message || "")
+              .toLowerCase()
+              .includes("already"),
+          )
+        ) {
+          return res.status(200).json({
+            success: true,
+            data: responseData,
+          })
+        }
+
+        console.error("Sender subscriber error:", responseData)
+        return res.status(response.status || 500).json({
+          success: false,
+          error: responseData || "Failed to save contact",
+        })
       }
 
-      const response = await axios.post(
-        `${
-          process.env.SEND_IN_BLUE_BASE_URL || "https://api.brevo.com"
-        }/v3/contacts`,
-        {
-          email,
-          attributes,
-          updateEnabled: true,
-        },
-        {
-          headers: {
-            accept: "application/json",
-            "api-key": brevoApiKey,
-            "content-type": "application/json",
-          },
-        },
-      )
-
-      return res.status(200).json({ success: true, data: response.data })
+      return res.status(200).json({ success: true, data: responseData })
     } catch (error: any) {
-      console.error(
-        "Error saving contact:",
-        error.response?.data || error.message,
-      )
-      return res.status(error.response?.status || 500).json({
+      console.error("Error saving contact:", error)
+      return res.status(500).json({
         success: false,
-        error: error.response?.data || error.message,
+        error: error.message || String(error),
       })
     }
   },

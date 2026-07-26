@@ -160,12 +160,12 @@ export default function KontaktaOss() {
                             : "border-[#AAA1A1]"
                         }`}
                       />
-                      {errors.firstName && (
-                        <p className="text-red-500 text-xs mt-1">
-                          {errors.firstName.message}
-                        </p>
-                      )}
                     </div>
+                    {errors.firstName && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {errors.firstName.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -198,12 +198,12 @@ export default function KontaktaOss() {
                             : "border-[#AAA1A1]"
                         }`}
                       />
-                      {errors.lastName && (
-                        <p className="text-red-500 text-xs mt-1">
-                          {errors.lastName.message}
-                        </p>
-                      )}
                     </div>
+                    {errors.lastName && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {errors.lastName.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -237,12 +237,12 @@ export default function KontaktaOss() {
                           errors.email ? "border-red-500" : "border-[#AAA1A1]"
                         }`}
                       />
-                      {errors.email && (
-                        <p className="text-red-500 text-xs mt-1">
-                          {errors.email.message}
-                        </p>
-                      )}
                     </div>
+                    {errors.email && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -271,12 +271,12 @@ export default function KontaktaOss() {
                           errors.phone ? "border-red-500" : "border-[#AAA1A1]"
                         }`}
                       />
-                      {errors.phone && (
-                        <p className="text-red-500 text-xs mt-1">
-                          {errors.phone.message}
-                        </p>
-                      )}
                     </div>
+                    {errors.phone && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {errors.phone.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 

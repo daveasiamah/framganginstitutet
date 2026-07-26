@@ -1,9 +1,27 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿This XML file does not appear to have any style information associated with it. The document tree is shown below.
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <sitemap>
-    <loc>https://framgångsinstitutet.se/sitemap-pages.xml</loc>
-  </sitemap>
-
-
+<sitemap>
+<loc>https://framgangsinstitutet.se/sitemap-pages.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://framgangsinstitutet.se/sitemap-utbildningar.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://framgangsinstitutet.se/sitemap-om-oss.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://framgangsinstitutet.se/sitemap-fragor-och-svar.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://framgangsinstitutet.se/sitemap-kontakta-oss.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://framgangsinstitutet.se/sitemap-allmanna-villkor-cookiepolicy.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://framgangsinstitutet.se/sitemap-allmanna-villkor-cookiepolicy.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://framgangsinstitutet.se/sitemap-prisplaner.xml</loc>
+</sitemap>
 </sitemapindex>
