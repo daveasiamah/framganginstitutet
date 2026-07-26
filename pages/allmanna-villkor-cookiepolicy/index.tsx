@@ -80,8 +80,8 @@ export default function TOS({ entryFields }: Props) {
 
         <ScrollReveal>
           <Title
-            blackText={"Allmänna"}
-            blueText={"Villkor"}
+            blackText={"Köpvillkor & "}
+            blueText={"Integritetspolicy"}
             className="mx-auto text-center"
           />
         </ScrollReveal>
