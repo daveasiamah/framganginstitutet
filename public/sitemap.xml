@@ -1,27 +1,87 @@
-﻿This XML file does not appear to have any style information associated with it. The document tree is shown below.
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<sitemap>
-<loc>https://framgangsinstitutet.se/sitemap-pages.xml</loc>
-</sitemap>
-<sitemap>
-<loc>https://framgangsinstitutet.se/sitemap-utbildningar.xml</loc>
-</sitemap>
-<sitemap>
-<loc>https://framgangsinstitutet.se/sitemap-om-oss.xml</loc>
-</sitemap>
-<sitemap>
-<loc>https://framgangsinstitutet.se/sitemap-fragor-och-svar.xml</loc>
-</sitemap>
-<sitemap>
-<loc>https://framgangsinstitutet.se/sitemap-kontakta-oss.xml</loc>
-</sitemap>
-<sitemap>
-<loc>https://framgangsinstitutet.se/sitemap-allmanna-villkor-cookiepolicy.xml</loc>
-</sitemap>
-<sitemap>
-<loc>https://framgangsinstitutet.se/sitemap-allmanna-villkor-cookiepolicy.xml</loc>
-</sitemap>
-<sitemap>
-<loc>https://framgangsinstitutet.se/sitemap-prisplaner.xml</loc>
-</sitemap>
-</sitemapindex>
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://framgangsinstitutet.se/</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/om-oss</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/utbildningar</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/prisplaner</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/faq</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/fragor-och-svar</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/kontakta-oss</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/contact-us</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/annonser</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/intervjuer</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/cookie-policy</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/privacy-policy</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/allmanna-villkor-cookiepolicy</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://framgangsinstitutet.se/thank-you</loc>
+    <lastmod>2026-07-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+</urlset>
